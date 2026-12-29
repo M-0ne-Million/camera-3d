@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Camera in 3D: il mobile TV</title>
+<meta name="description" content="Modello 3D navigabile della camera, con due soluzioni per organizzare il mobile TV e i link ai prodotti.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23596650'/><path d='M7 7h8v8H7zM17 7h8v8h-8zM7 17h8v8H7z' fill='%23fff'/><path d='M17 17h8v8h-8z' fill='%23d98a63'/></svg>">
+<link rel="stylesheet" href="stile.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main id="scena" aria-label="Modello 3D della camera">
+  <canvas id="tela" tabindex="0" aria-label="Vista 3D: trascina per girare, rotella o due dita per lo zoom"></canvas>
+  <div id="punti"></div>
+  <nav id="viste" aria-label="Punti di vista">
+    <button data-vista="mobile" aria-pressed="true">Mobile TV</button>
+    <button data-vista="stanza" aria-pressed="false">Tutta la stanza</button>
+    <button data-vista="scrivania" aria-pressed="false">Scrivania</button>
+    <button data-vista="letti" aria-pressed="false">Letti</button>
+  </nav>
+  <p id="aiuto">Trascina per girare, zoom con rotella o due dita</p>
+  <div id="carica" role="status"><span id="caricaTesto">Carico la stanza…</span><progress id="barra" max="1" value="0"></progress></div>
+</main>
+<aside id="pannello" aria-label="Prodotti">
+  <header>
+    <h1>Il mobile TV, organizzato</h1>
+    <div id="versioni" role="group" aria-label="Scegli la versione"></div>
+  </header>
+  <ol id="lista"></ol>
+  <div id="conto"><span>Totale</span><strong id="totale" aria-live="polite"></strong></div>
+  <button id="apriRender">Guarda i render</button>
+  <p id="note"></p>
+</aside>
+<dialog id="galleria" aria-label="Render"><button id="chiudi" aria-label="Chiudi">Chiudi</button><div id="immagini"></div></dialog>
+<noscript>Per vedere il modello 3D serve JavaScript.</noscript>
+</body>
+</html>
